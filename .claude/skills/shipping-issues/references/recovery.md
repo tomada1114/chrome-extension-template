@@ -84,24 +84,23 @@ The review itself reads `<base>...<branch>` from the shared object store and is 
 from anywhere; only the writing half is not. So in parallel mode: review each branch
 without `--fix`, triage the whole batch, then apply each branch's accepted findings
 (numbered `F1`, `F2`, …) in that branch's own worktree with
-[agent-review-fix.md](agent-review-fix.md) — one `executor` per branch, all in one
+[agent-review-fix.md](agent-review-fix.md) — one sub-agent per branch, all in one
 message, or inline where the host has no sub-agents.
 
 ## `/code-review` cannot be launched
 
 The host won't let this session run the slash command → the read-only, fresh-context
-review in [agent-review.md](agent-review.md): `architect` where the host has named
-sub-agents, otherwise inline, triaged the same way. Never re-read your own diff and call
-that an independent review.
+review in [agent-review.md](agent-review.md): a sub-agent where the host has them,
+otherwise inline, triaged the same way. Never re-read your own diff and call that an
+independent review.
 
 ## A review with no second context
 
-On a host with no named sub-agents, the review brief
-([agent-review.md](agent-review.md)) runs inline. When this session also wrote the diff
-— an inline implementation — that is a self-review: run the brief anyway, as a separate
-pass that reads the diff as a change against the issue, and say in the step 10 report
-that the branch was self-reviewed. Never present re-reading your own diff as an
-independent review.
+On a host with no sub-agents, the review brief ([agent-review.md](agent-review.md)) runs
+inline. When this session also wrote the diff — an inline implementation — that is a
+self-review: run the brief anyway, as a separate pass that reads the diff as a change
+against the issue, and say in the step 10 report that the branch was self-reviewed.
+Never present re-reading your own diff as an independent review.
 
 ## CI reports the previous commit
 
@@ -112,12 +111,11 @@ branch's CI runs before starting `ci_watch.sh`.
 
 ## CI fails
 
-Fill [agent-ci-repair.md](agent-ci-repair.md) and run it — inline, or by `executor` for
-attempts 1–2 and `architect` once the same failure has survived two attempts in a row
-(the second attempt continues the first agent where the host allows) — its work
-directory set to whichever checkout holds the branch: the main checkout in serial mode,
-that issue's worktree in parallel mode. Up to **3 attempts**. `PUSHED: no` ends the
-loop.
+Fill [agent-ci-repair.md](agent-ci-repair.md) and run it — inline, or by a sub-agent
+(the second attempt continues the first agent where the host allows; a fresh one once
+the same failure has survived two attempts in a row) — its work directory set to
+whichever checkout holds the branch: the main checkout in serial mode, that issue's
+worktree in parallel mode. Up to **3 attempts**. `PUSHED: no` ends the loop.
 
 A test deleted, skipped, or weakened to pass, or a "flaky" re-run without a diagnosis,
 is a **failed outcome**, not a green one.

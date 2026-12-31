@@ -161,7 +161,7 @@ not a stylistic choice.
 - **Any issue left open behind a merged PR.** This is the failure mode the skill exists
   to prevent; it can never be implied, only stated.
 - **How each merged PR was reviewed** — by whom (on Claude Code the local `/code-review`
-  pass with its effort — `high` named with its reason — or the fallback: an `architect`
+  pass with its effort — `high` named with its reason — or the fallback: a sub-agent
   review, an inline review, a self-review of a diff this session wrote), the findings,
   what was fixed vs. rejected — and any `REJECTED` finding this session did not resolve.
   A run that shipped unreviewed must not read like one that passed. Never present
