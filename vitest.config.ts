@@ -20,7 +20,6 @@ const fixtures = "tests/fixtures/**";
 // repository rather than with what they import, which is exactly the case
 // the short unit budget is not meant to cover.
 const automationTests = [
-  "tests/agent-tiers.test.ts",
   "tests/apply-ruleset.test.ts",
   "tests/boundaries.test.ts",
   "tests/build-freshness.test.ts",

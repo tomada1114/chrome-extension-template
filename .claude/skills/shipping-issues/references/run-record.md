@@ -32,7 +32,7 @@ Events: `run-start`, `selection` (the rubric-shaped block from priority-rubric.m
 `review` records step 4, once per branch:
 `--field issue=<n> --field status=<code-review|code-review+agent-fix|DELEGATED> --field effort=<medium|high> --field findings=<n> --field skipped=<n>`.
 `code-review` is `/code-review … --fix` applying its own findings;
-`code-review+agent-fix` is a parallel-mode review whose accepted findings an `executor`
+`code-review+agent-fix` is a parallel-mode review whose accepted findings a sub-agent
 applied; `DELEGATED` is the fallback review.
 
 `design` records a settled — or deliberately deferred — design, from either path:

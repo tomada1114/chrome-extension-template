@@ -1,9 +1,9 @@
 # Priority research and labeling (brief)
 
-Filled and handed to **`executor`** (or followed inline where the host has no named
-sub-agents) from `references/delegation-templates.md`'s "Priority research and labeling"
-section — the spawn condition, the return contract, and what the caller does with each
-section live there. This file is only the prompt body.
+Filled and handed to a sub-agent (or followed inline where the host has none) from
+`references/delegation-templates.md`'s "Priority research and labeling" section — the
+spawn condition, the return contract, and what the caller does with each section live
+there. This file is only the prompt body.
 
 The agent writes the labels itself — that is the point of the handoff. What comes back
 is the pick with its evidence, the order behind it, and the blocked/unclear lists; the
