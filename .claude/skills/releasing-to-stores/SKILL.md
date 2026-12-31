@@ -84,7 +84,9 @@ submitting an extension for the first time by hand" (publish-browser-extension 6
 README, observed 2026-10-23), and Edge's API has no endpoint for "creating a new
 product"
 (https://learn.microsoft.com/en-us/microsoft-edge/extensions-chromium/publish/api/using-addons-api,
-checked 2026-10-23). So the human, once per store:
+checked 2026-10-23). Before that upload, restore the dependency cooldown the template
+ships switched off (`starting-an-app`, "Before the first release"). Then the human, once
+per store:
 
 1. Registers the developer account; the Chrome Web Store charges a one-time registration
    fee (https://developer.chrome.com/docs/webstore/register, checked 2026-10-23).

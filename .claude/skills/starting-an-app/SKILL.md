@@ -46,6 +46,8 @@ not introduce a script, a profile, or a self-deleting block.
    package; settings and store writes stay the owner's.
 9. **Agent:** run `pnpm check:source` on the result. Each step names the narrower checks
    to run while doing it.
+10. **Agent:** when the extension is about to be released for the first time, restore
+    the dependency cooldown ("Before the first release" below).
 
 ## The rename
 
@@ -170,6 +172,26 @@ For a private repository, follow
 [the private-repository procedure](references/private-repository.md) to check
 security-feature availability, obtain the owner's gate decision, and reconcile only
 affected required contexts before the first merge.
+
+## Before the first release
+
+The template ships with the dependency cooldown off, so a fix published today can be
+installed while nobody uses the extension yet. Turn it on in one PR before the first
+store upload:
+
+| File                     | Setting                                 | Now | Restore to |
+| ------------------------ | --------------------------------------- | --- | ---------- |
+| `pnpm-workspace.yaml`    | `minimumReleaseAge` (minutes)           | 0   | 10080      |
+| `.github/dependabot.yml` | `cooldown.default-days`, in both blocks | 0   | 7          |
+
+- In the same PR, rewrite what describes the cooldown as off: the comments beside both
+  settings, SECURITY.md's bullet on the cooldown, CONTRIBUTING.md's "Dependency
+  cooldown", the cooldown section of `managing-dependencies`, and F3 in
+  `merging-dependency-prs`' failure modes.
+- Run `pnpm install`. If it refuses a locked version younger than seven days, wait for
+  it to age, or ask the owner for the exact-version exception `managing-dependencies`
+  describes.
+- `tests/workflows.test.ts` fails when the two files state different windows.
 
 ## What the new extension keeps
 
