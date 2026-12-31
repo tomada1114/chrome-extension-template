@@ -54,3 +54,9 @@ overrides:
   # the same range queries. Drop this once 6.3.1 regains provenance or nothing
   # reaches for semver@6.
   semver: ^7.7.4
+  # htmlparser2@10 needs domutils@3, which has no release fixing
+  # GHSA-42h4-gpjh-8xhf and the five other advisories fixed in domutils 4.1.0.
+  # It arrives through wxt's linkedom, whose latest release still asks for
+  # htmlparser2 ^10.1.0 but uses only its Parser. htmlparser2 12 takes
+  # domutils 4. Drop this once linkedom asks for htmlparser2 11 or later.
+  linkedom>htmlparser2: ^12.0.0
